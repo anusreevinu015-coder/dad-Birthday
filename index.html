@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Dad</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#ff9a9e,#fad0c4);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* PAGE 1 */
+#page1{
+  text-align:center;
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  animation:zoom 1.5s;
+}
+
+#page1 h1{color:#ff4d6d;}
+
+button{
+  padding:12px 25px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* PAGE 2 */
+#page2{
+  display:none;
+  text-align:center;
+  background: linear-gradient(#a1c4fd,#c2e9fb);
+  width:100%;
+  height:100%;
+  padding-top:30px;
+}
+
+img{
+  width:200px;
+  border-radius:50%;
+  margin:20px;
+  animation:float 3s infinite;
+}
+
+.quote{
+  background:white;
+  margin:10px auto;
+  padding:15px;
+  border-radius:15px;
+  width:80%;
+  max-width:300px;
+}
+
+/* Animations */
+@keyframes zoom{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <h1>🎉 Happy Birthday Dad 🎉</h1>
+  <p>You are my hero 💙</p>
+  <button onclick="openPage2()">Click Me 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+  <h2>💙 Best Dad Ever 💙</h2>
+
+  <img src="dad.jpg">
+
+  <div class="quote">“A father is someone you look up to no matter how tall you grow.”</div>
+  <div class="quote">“Dad, you are my first hero and my forever guide.”</div>
+  <div class="quote">“Your love is my greatest gift.”</div>
+
+  <audio id="music" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+function openPage2(){
+  document.getElementById("page1").style.display="none";
+  document.getElementById("page2").style.display="block";
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
